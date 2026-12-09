@@ -16,3 +16,4 @@ header p{margin-bottom:0}h2{border-left:4px solid var(--accent);padding-left:.6r
 @page{size:A4;margin:16mm}
 @media print{body{font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}main{max-width:none}nav,.details,footer{display:none}.printlink{display:block;font-size:10pt}header{padding:1.2rem}h1{font-size:27pt}h2{font-size:16pt}}
 header p{grid-column:1/-1}
+nav .downloads{display:block;margin-top:.5rem}

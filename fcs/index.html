@@ -4,22 +4,53 @@
 <link rel="stylesheet" href="../assets/guide.css"></head>
 <body class="fcs"><main><header><h1>FCSnano quick guide</h1><img src="../assets/fcs.png" alt="Faber Creative Services">
 <p>Your board can show pictures, a clock, status messages or a sequence of cues. Start with the two buttons on the left edge.</p></header>
-<nav><a href="FCSnano-quick-guide.pdf">Download one-page guide (PDF)</a><span class="downloads">Download FCSnano Control 0.14.19: <a href="https://github.com/Faber-Creative-Services/fcsnano-privacy/releases/download/control-v0.14.19/FCSnano_Control_v0.14.19_win-x64.zip">Windows x64 (ZIP)</a> · <a href="https://github.com/Faber-Creative-Services/fcsnano-privacy/releases/download/control-v0.14.19/FCSnano_Control_v0.14.19_osx-arm64.zip">Mac with Apple silicon (ZIP)</a></span></nav><section aria-labelledby="start"><h2 id="start">Your first minute</h2>
+<nav><a href="#modes">Explore display modes</a> · <a href="FCSnano-quick-guide.pdf">Download one-page guide (PDF)</a><span class="downloads">Download FCSnano Control 0.14.19: <a href="https://github.com/Faber-Creative-Services/fcsnano-privacy/releases/download/control-v0.14.19/FCSnano_Control_v0.14.19_win-x64.zip">Windows x64 (ZIP)</a> · <a href="https://github.com/Faber-Creative-Services/fcsnano-privacy/releases/download/control-v0.14.19/FCSnano_Control_v0.14.19_osx-arm64.zip">Mac with Apple silicon (ZIP)</a></span></nav><section aria-labelledby="start"><h2 id="start">Your first minute</h2>
 <ol><li><strong>Plug in USB-C.</strong> After the animation, the welcome screen stays on for 30 seconds. Its QR code opens this guide using your phone’s internet connection. Playback then continues in the saved mode.</li>
 <li><strong>Choose a mode.</strong> Hold the upper button to open the device menu. Tap the upper button to move down and the lower button to change the highlighted setting. Select <b>Back</b> to return to playback.</li>
 <li><strong>Try the controls.</strong> In Playlist, tap the upper button for the next picture. Tap the lower button to pause or resume. In Timeline, the upper button advances the cue.</li></ol>
 <h2>Connect a controller</h2><dl>
 <dt>Browser over Wi-Fi</dt><dd>Hold the lower button for about one second. Scan the Wi-Fi QR code on the board to join its hotspot. Open <b>http://192.168.4.1</b> in your browser. The board also shows the network name and password for manual entry.</dd>
 <dt>Mac or Windows over USB</dt><dd>Connect a USB data cable, open <b>FCSnano Control</b>, choose your board and select <b>Connect</b>. Close any other app using that USB port first.</dd></dl></section>
-<p class="printlink">Device help and playback controls: <a href="https://faber-creative-services.github.io/fcsnano-privacy/fcs/">FCSnano online guide</a></p><section class="details"><h2>More details</h2>
-<details><summary>What the buttons do in each mode</summary><dl>
-<dt>Playlist and Image animation</dt><dd>Upper selects the next picture. Lower pauses or resumes.</dd>
-<dt>Scrolling text</dt><dd>Upper restarts the message. Lower pauses or resumes it.</dd>
-<dt>Clock</dt><dd>Upper cycles through the clock faces. Use Control to synchronise the time.</dd>
-<dt>Stopwatch</dt><dd>Upper starts, pauses or resumes. Lower records a lap while running and resets while paused.</dd>
-<dt>Status display</dt><dd>Upper selects the next status and lower selects the previous one.</dd>
-<dt>Timeline</dt><dd>Upper advances to the next cue. Lower pauses or resumes playback.</dd>
-<dt>Companion</dt><dd>On boards with this feature enabled, select Companion mode to display timecode and cue text sent by Bitfocus Companion.</dd></dl></details>
+<p class="printlink">Device help and playback controls: <a href="https://faber-creative-services.github.io/fcsnano-privacy/fcs/">FCSnano online guide</a></p><section class="details"><h2 id="modes">Explore the display modes</h2>
+<p>Choose a mode in <b>Control → Mode</b>, or hold the upper button on the board to open its menu. In the menu, tap the upper button to move and the lower button to select.</p>
+<p class="mode-note">Open a mode for its controls. Select a screenshot to enlarge it. The web controller examples use sample settings. The Companion example shows the desktop Companion action.</p>
+<details class="mode-card" open>
+<summary><strong>Playlist</strong><span>Play a slideshow</span></summary>
+<div class="mode-body"><p>Set Image duration to the number of seconds each picture stays on screen. Choose Cut for an instant change or Crossfade for a blend. A fade of 800 ms lasts just under a second.</p><dl class="button-map"><div><dt>Upper button</dt><dd>Next picture</dd></div><div><dt>Lower button</dt><dd>Pause or resume</dd></div></dl>
+<a class="mode-shot" href="screens/playlist.webp" aria-label="Open full-size screenshot: Playlist"><img src="screens/playlist.webp" loading="lazy" width="1053" height="405" alt="Playlist controls with Crossfade, an 800 ms fade and a five-second image duration"></a></div></details>
+<details class="mode-card">
+<summary><strong>Image animation</strong><span>Animate a single picture</span></summary>
+<div class="mode-body"><p>Choose a picture and an effect such as Kaleidoscope. Adjust Speed to change how quickly it moves. With Kaleidoscope, Zoom and Segment density change the pattern.</p><dl class="button-map"><div><dt>Upper button</dt><dd>Next picture</dd></div><div><dt>Lower button</dt><dd>Pause or resume</dd></div></dl>
+<a class="mode-shot" href="screens/animation.webp" aria-label="Open full-size screenshot: Image animation"><img src="screens/animation.webp" loading="lazy" width="1053" height="473" alt="Kaleidoscope controls for speed, zoom and segment density"></a></div></details>
+<details class="mode-card">
+<summary><strong>LED scrolling text</strong><span>Run a message across the display</span></summary>
+<div class="mode-body"><p>Enter a message such as “Welcome to the show”. Adjust Scroll speed for readability and Text height to choose how much of the display it fills.</p><dl class="button-map"><div><dt>Upper button</dt><dd>Restart the message</dd></div><div><dt>Lower button</dt><dd>Pause or resume</dd></div></dl>
+<a class="mode-shot" href="screens/scroll.webp" aria-label="Open full-size screenshot: LED scrolling text"><img src="screens/scroll.webp" loading="lazy" width="1053" height="443" alt="Text field containing Welcome to the show, followed by speed and height sliders"></a></div></details>
+<details class="mode-card">
+<summary><strong>Clock</strong><span>Show local time</span></summary>
+<div class="mode-body"><p>Choose a clock face and your time zone, then use Sync clock to set the time. Select 12- or 24-hour time and choose whether to show seconds or the date. Sync again after a power loss if needed.</p><dl class="button-map"><div><dt>Upper button</dt><dd>Cycle through clock faces</dd></div></dl>
+<a class="mode-shot" href="screens/clock.webp" aria-label="Open full-size screenshot: Clock"><img src="screens/clock.webp" loading="lazy" width="1020" height="456" alt="Clock settings for time zone, time format, colours and date"></a></div></details>
+<details class="mode-card">
+<summary><strong>Stopwatch</strong><span>Time a session and mark laps</span></summary>
+<div class="mode-body"><p>Start the stopwatch, then record a lap while it runs. Each lap records the total time since the start. You can switch display modes and return to the same running stopwatch.</p><dl class="button-map"><div><dt>Upper button</dt><dd>Start, pause or resume</dd></div><div><dt>Lower button</dt><dd>Running: record a lap. Paused: reset</dd></div></dl>
+<a class="mode-shot" href="screens/stopwatch.webp" aria-label="Open full-size screenshot: Stopwatch"><img src="screens/stopwatch.webp" loading="lazy" width="1053" height="197" alt="Stopwatch at zero with Start and Reset controls"></a></div></details>
+<details class="mode-card">
+<summary><strong>Status display</strong><span>Show your availability</span></summary>
+<div class="mode-body"><p>Create up to eight messages and give each a background colour. For example, use green for “Available” and red for “In a meeting”. The board buttons step through them in the order you set.</p><dl class="button-map"><div><dt>Upper button</dt><dd>Next status</dd></div><div><dt>Lower button</dt><dd>Previous status</dd></div></dl>
+<a class="mode-shot" href="screens/status.webp" aria-label="Open full-size screenshot: Status display"><img src="screens/status.webp" loading="lazy" width="1020" height="366" alt="Status editor with Available in green and In a meeting in red"></a></div></details>
+<details class="mode-card">
+<summary><strong>Timeline</strong><span>Build a timed sequence</span></summary>
+<div class="mode-body"><p>Choose a saved timeline. Add a picture or clock to the content track, or place a message on the text track. In this example, the picture and clock overlap near seven seconds. Place a wait cue where playback should pause for your signal.</p><dl class="button-map"><div><dt>Upper button</dt><dd>Advance or continue at a wait cue</dd></div><div><dt>Lower button</dt><dd>Pause or resume</dd></div></dl>
+<a class="mode-shot" href="screens/timeline.webp" aria-label="Open full-size screenshot: Timeline"><img src="screens/timeline.webp" loading="lazy" width="1053" height="528" alt="Timeline ruler, cue and text tracks, and overlapping picture and clock containers"></a></div></details>
+<details class="mode-card">
+<summary><strong>Companion</strong><span>Display live show cues</span></summary>
+<div class="mode-body"><p>On a board with Companion enabled, choose Companion mode. In Bitfocus Companion, connect the FCSnano module over USB. Set the show title, timecode and cue lines in its display action. Trigger the action to send them to the board.</p>
+<a class="mode-shot" href="../assets/companion-action.webp" aria-label="Open full-size screenshot: Companion"><img src="../assets/companion-action.webp" loading="lazy" width="970" height="975" alt="Bitfocus Companion display action configured with Main show, a timecode and the next cue Intro video"></a></div></details>
+<details class="mode-card">
+<summary><strong>AI Usage</strong><span>Check remaining usage on an enabled board</span></summary>
+<div class="mode-body"><p>In the desktop Control app, open Settings → AI Usage and select Start sharing. Keep Control open with the board connected over USB. Select AI Usage to display the remaining allowance and reset time supplied by the computer.</p>
+<a class="mode-shot" href="screens/usage.webp" aria-label="Open full-size screenshot: AI Usage"><img src="screens/usage.webp" loading="lazy" width="975" height="119" alt="AI Usage selected in the web controller mode selector"></a></div></details>
+<h2>More details</h2>
 <details><summary>Add pictures and edit a timeline</summary><p>In Control, open <b>Settings</b> and the picture manager to upload an image. Choose <b>Fit</b> to keep the whole picture or <b>Fill</b> to crop it to the display.</p>
 <p>Select <b>Timeline</b> in Control and open the editor. Choose a resource and add a container. Select the container to edit it, drag it to move it, or tap the ruler to seek. Set a cue wait to zero when playback should wait for your Go.</p></details>
 <details><summary>Reconnect or show the guide again</summary><p>To see the guide QR again, use the welcome-screen action in Control. If your phone is still on the board’s Wi-Fi hotspot and this page will not load, switch back to mobile data or an internet-connected Wi-Fi network.</p>

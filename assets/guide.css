@@ -26,3 +26,5 @@ details.mode-card{padding:0;border:1px solid #c9d4db;border-radius:.5rem;margin:
 .button-map{display:flex;flex-wrap:wrap;gap:.7rem 2rem;margin:.8rem 0 1rem}
 .button-map dt{font-size:.83rem;color:#476070}.button-map dd{margin:0}
 .mode-shot{display:block;cursor:zoom-in}.mode-shot img{display:block;width:100%;height:auto;border-radius:.25rem}
+.menu-example{margin:1rem 0}.menu-example img{display:block;width:min(100%,25rem);height:auto}.menu-example a{display:inline-block;max-width:100%;cursor:zoom-in}.menu-example figcaption{font-size:.9rem;color:#476070}
+.menu-rows{display:grid;grid-template-columns:max-content 1fr;gap:.45rem 1rem;margin:1rem 0}.menu-rows dd{margin:0}

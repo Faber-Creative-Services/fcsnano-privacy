@@ -79,7 +79,7 @@ header .intro-line{display:block;font-size:1.35em;line-height:1.2;margin-bottom:
 }
 
 .device-overview{display:grid;align-items:center;gap:1rem;margin:1rem 0 1.5rem}
-.device-overview img{display:block;width:100%;max-width:28rem;height:auto;margin:auto}
+.device-overview .nano-overview{display:block;width:100%;max-width:28rem;height:auto;margin:auto}
 .device-overview dl{margin:0}
 .device-overview dd:last-child{margin-bottom:0}
 @media(min-width:42rem){.device-overview{grid-template-columns:1.05fr 1fr;gap:1.4rem}}

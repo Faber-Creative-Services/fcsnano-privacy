@@ -77,3 +77,10 @@ header .intro-line{display:block;font-size:1.35em;line-height:1.2;margin-bottom:
   .contents.enhanced+article{overflow:auto;overscroll-behavior:contain;padding-right:.8rem}
   body:has(.contents.enhanced) footer{width:100%;margin:0 auto}
 }
+
+.device-overview{display:grid;align-items:center;gap:1rem;margin:1rem 0 1.5rem}
+.device-overview img{display:block;width:100%;max-width:28rem;height:auto;margin:auto}
+.device-overview dl{margin:0}
+.device-overview dd:last-child{margin-bottom:0}
+@media(min-width:42rem){.device-overview{grid-template-columns:1.05fr 1fr;gap:1.4rem}}
+@media print{.device-overview{display:none}}

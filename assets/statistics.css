@@ -1,0 +1,25 @@
+.site-statistics:not([hidden]) {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  justify-content: center;
+  align-items: center;
+  padding: .6rem 1rem;
+  background: #eaf1f5;
+  color: #102a3a;
+  font: 14px/1.45 system-ui, sans-serif;
+}
+.site-statistics a { color: inherit; text-decoration: underline }
+.site-statistics button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #627784;
+  background: white;
+  padding: .5rem 1rem;
+  border-radius: .35rem;
+  cursor: pointer;
+}
+.site-statistics button[aria-pressed=true] { color: white; background: #123547 }
+@media print { .site-statistics { display: none !important } }

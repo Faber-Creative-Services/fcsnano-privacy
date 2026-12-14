@@ -1,25 +1,66 @@
-.site-statistics:not([hidden]) {
+.site-statistics {
   box-sizing: border-box;
-  display: flex;
-  flex: none;
-  flex-wrap: wrap;
-  gap: .5rem 1rem;
-  justify-content: center;
-  align-items: center;
-  padding: .6rem 1rem;
-  background: #eaf1f5;
+  background: #fff;
   color: #102a3a;
+  border: 1px solid #c8d4dc;
+  border-radius: 14px;
+  padding: 18px 20px;
   font: 14px/1.45 system-ui, sans-serif;
+  text-align: left;
 }
-.site-statistics a { color: inherit; text-decoration: underline }
+.site-statistics:not([hidden]) {
+  display: grid;
+  gap: 14px;
+  align-items: center;
+}
+body > .site-statistics {
+  position: fixed;
+  z-index: 1000;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(940px, 100% - 24px);
+  max-height: 85dvh;
+  overflow: auto;
+  box-shadow: 0 6px 32px #061b2b38;
+}
+body > .site-statistics strong { display: block; padding-right: 28px }
+.site-statistics strong { font-size: 16px }
+.site-statistics p { margin: 4px 0 0 }
+.site-statistics a { color: #075585; text-underline-offset: .15em; white-space: nowrap }
+.privacy-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
 .site-statistics button {
   font: inherit;
-  color: inherit;
-  border: 1px solid #627784;
-  background: white;
-  padding: .5rem 1rem;
-  border-radius: .35rem;
+  font-weight: 600;
+  color: #fff;
+  border: 1px solid #123547;
+  background: #123547;
+  min-height: 44px;
+  padding: 8px;
+  border-radius: 7px;
   cursor: pointer;
 }
-.site-statistics button[aria-pressed=true] { color: white; background: #123547 }
-@media print { .site-statistics { display: none !important } }
+.site-statistics button:hover { background: #22566e }
+.site-statistics button:focus-visible { outline: 3px solid #087ab8; outline-offset: 2px }
+#statistics-settings button[aria-pressed=false] { background: #fff; color: #123547 }
+.site-statistics .privacy-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 0 14px 0 7px;
+  font: 24px/1 system-ui, sans-serif;
+  color: #123547;
+  background: transparent;
+}
+.site-statistics .privacy-close:hover { background: #eaf1f5 }
+@media (min-width: 52rem) {
+  body > .site-statistics { grid-template-columns: 1fr 17rem; gap: 24px; padding-right: 50px }
+}
+@media print { .site-statistics:not([hidden]) { display: none } }

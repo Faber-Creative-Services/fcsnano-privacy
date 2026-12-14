@@ -40,20 +40,39 @@
     const settings = document.getElementById('statistics-settings')
     const panel = document.createElement('aside')
     panel.className = 'site-statistics'
-    panel.setAttribute('aria-label', 'Optional website statistics')
+    panel.setAttribute('aria-labelledby', 'privacy-heading')
     panel.innerHTML = `
-      <span>Allow GoatCounter to count guide views, simulator visits and download clicks?
-        <a href="${root}#website">Privacy details</a></span>
-      <span><button type="button" value="allow">Allow</button>
-        <button type="button" value="decline">Decline</button></span>`
-    if (settings) settings.append(panel)
-    else document.body.prepend(panel)
+      <div>
+        <strong id="privacy-heading">Cookies &amp; privacy</strong>
+        <p>We use local storage to remember your choice and simulator settings.
+          With your permission, GoatCounter counts page views and download clicks without cookies.</p>
+      </div>
+      <div class="privacy-actions">
+        <button type="button" value="decline">Essential only</button>
+        <button type="button" value="allow">Accept all</button>
+      </div>`
+    if (settings) {
+      settings.append(panel)
+    } else {
+      const details = document.createElement('a')
+      details.href = root + '#website'
+      details.textContent = 'Privacy details'
+      panel.querySelector('p').append(' ', details)
+      const close = document.createElement('button')
+      close.type = 'button'
+      close.className = 'privacy-close'
+      close.setAttribute('aria-label', 'Close without accepting')
+      close.textContent = '×'
+      close.addEventListener('click', () => panel.remove())
+      panel.append(close)
+      document.body.append(panel)
+    }
 
     let counted = false
     function update() {
       const choice = preference()
       panel.hidden = !settings && (choice === 'allow' || choice === 'decline')
-      for (const button of panel.querySelectorAll('button')) {
+      for (const button of panel.querySelectorAll('button[value]')) {
         button.setAttribute('aria-pressed', String(choice === button.value))
       }
       if (route && choice === 'allow' && !counted) {
@@ -63,11 +82,11 @@
     }
 
     panel.addEventListener('click', event => {
-      if (!event.target.matches('button')) return
+      if (!event.target.matches('button[value]')) return
       try {
         localStorage.setItem(key, event.target.value)
       } catch {
-        panel.textContent = 'Browser storage is unavailable. Statistics are off.'
+        panel.querySelector('p').textContent = 'Could not save your choice. Statistics are off while storage is unavailable.'
         return
       }
       update()

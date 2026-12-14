@@ -55,7 +55,8 @@
       settings.append(panel)
     } else {
       const details = document.createElement('a')
-      details.href = root + '#website'
+      details.dataset.details = ''
+      details.href = document.querySelector('[data-privacy]')?.href || root + '#website'
       details.textContent = 'Privacy details'
       panel.querySelector('p').append(' ', details)
       const close = document.createElement('button')

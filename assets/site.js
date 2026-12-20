@@ -7,10 +7,12 @@
   const params = new URLSearchParams(location.search)
   const brand = body.dataset.brand || (params.get('brand') === 'ct' ? 'ct' : 'fcs')
   body.classList.add(brand)
+  const index = root.protocol === 'file:' ? 'index.html' : ''
   const guide = new URL(brand + '/', root)
   const labels = {
     start: 'Getting started', connect: 'Connect a controller', menu: 'Device menu',
-    modes: 'Display modes', 'timeline-editor': 'Timeline editor', more: 'More help'
+    modes: 'Display modes', pictures: 'Pictures', 'timeline-editor': 'Timeline editor',
+    tools: 'Firmware & add-ons', more: 'Simulator & help'
   }
   const valid = id => Object.hasOwn(labels, id)
   let chapter = valid(params.get('chapter')) ? params.get('chapter') : 'start'
@@ -76,9 +78,9 @@
 
     const context = chapter === 'start' ? '' : '?chapter=' + chapter
     const destinations = {
-      guide: page === 'guide' ? '#' + chapter : guide + '#' + chapter,
-      simulator: guide + 'simulator/' + context,
-      downloads: page === 'guide' ? '#downloads' : guide + context + '#downloads'
+      guide: page === 'guide' ? '#' + chapter : guide + index + '#' + chapter,
+      simulator: guide + 'simulator/' + index + context,
+      downloads: page === 'guide' ? '#downloads' : guide + index + context + '#downloads'
     }
     for (const link of document.querySelectorAll('[data-tab]')) {
       const tab = link.dataset.tab
@@ -88,8 +90,8 @@
     const from = page === 'guide' || page === 'simulator' ? active :
       (previous === 'simulator' || previous === 'downloads' ? previous : 'guide')
     const query = '?' + new URLSearchParams({brand, from, chapter})
-    document.querySelector('[data-privacy]').href = root + query + '#website'
-    document.querySelector('[data-imprint]').href = root + 'impressum/' + query
+    document.querySelector('[data-privacy]').href = root + index + query + '#website'
+    document.querySelector('[data-imprint]').href = root + 'impressum/' + index + query
     const details = document.querySelector('.site-statistics a[data-details]')
     if (details) details.href = document.querySelector('[data-privacy]').href
     const back = document.querySelector('[data-back]')

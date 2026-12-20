@@ -1,0 +1,115 @@
+/* Screen guides for CT and FCS. The shared site shell controls the navigation. */
+#pane{scroll-padding-top:12px}
+#pane .chapter h2:not(#downloads){margin-bottom:16px}
+#pane .chapter p{max-width:70ch}
+#pane .hero p{max-width:39ch}
+.store-download{border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:#f1f5f6;padding:clamp(14px,3vw,24px);margin-bottom:26px}
+.store-download h3{margin:0 0 .45rem;font-size:1.28rem;line-height:1.25;text-wrap:balance}
+.store-download [data-choose-apple]{display:inline-block}
+.store-download .cta{margin:0;gap:12px;padding:11px 15px;line-height:1.4}
+.store-download .cta:hover{text-decoration:underline;text-underline-offset:3px}
+.store-download .mode-note{margin-top:10px}
+.store-download p:last-child{margin-bottom:0}
+.layout .chapter li+li{margin-top:.64em}
+#pane .chapter summary{cursor:pointer}
+#pane a:focus-visible,#pane button:focus-visible,#pane summary:focus-visible,.visual button:focus-visible{outline:3px solid #2478bd;outline-offset:3px}
+#pane .chapter .lead{font-size:1.04rem;line-height:1.5;color:#354b59;margin:0 0 18px}
+.guide-chooser{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:#edf1f3;border-radius:12px;margin:2px 0 17px}
+.guide-chooser button{box-sizing:border-box;font:inherit;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:9px;color:var(--ink);padding:9px 16px;min-height:44px;background:transparent;border-radius:9px;border:0;cursor:pointer}
+.guide-chooser button svg{width:18px;height:18px;flex:none}
+.guide-chooser button:hover{background:#dce4e8}
+.guide-chooser button[aria-pressed=true]{color:white;background:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
+.ct .guide-chooser button[aria-pressed=true] svg{color:var(--accent)}
+.action-row{display:flex;gap:24px;align-items:baseline;justify-content:space-between;margin:20px 0 8px;padding-top:14px;border-top:1px solid #c8d2d9;font-size:.95rem}
+.action-row a{font-weight:bold;text-decoration:none}
+.action-row a:last-child{text-align:right;margin-left:auto}
+.action-row a:hover{text-decoration:underline}
+.leaf{border-top:1px solid #c7d3da;padding:12px 0}
+.leaf h3{margin:0 0 .45rem}
+.leaf h4{margin:.65rem 0 0}
+.leaf .cta{margin:0 0 14px}
+.leaf+.leaf{margin-top:8px}
+figcaption{font-size:.875rem;line-height:1.45;color:#455e6d;margin:9px 0 0}
+.capture{margin:15px 0 19px;min-width:0}
+.capture img{display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 0 0 1px #0e223912}
+.capture a,.mode-shot{display:block;cursor:zoom-in;border-radius:9px}
+.capture a{background:#eff3f5}
+.capture a:focus-visible,.mode-shot:focus-visible{outline-offset:4px}
+.capture a:hover,.mode-shot:hover{box-shadow:0 0 0 3px var(--accent)}
+.capture.phone,.capture.tablet{width:min(100%,242px);margin:0 auto}
+.capture.phone img{border-radius:16px}
+.capture.tablet{width:min(100%,370px)}
+.capture.panel{max-width:430px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,30%,226px);align-items:start;gap:clamp(16px,4vw,36px);margin:12px 0 26px}
+.demo>.capture{margin:0 auto}
+.demo h3,.demo p:first-child{margin-top:0}
+.demo.tablet{grid-template-columns:minmax(0,1fr) min(46%,356px)}
+.demo.desk{grid-template-columns:minmax(0,1fr) min(48%,410px)}
+.image-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.image-pair .capture{margin:8px 0}
+.note{padding:13px 15px;border-left:4px solid var(--accent);border-radius:0 7px 7px 0;background:#f1f5f6;margin:13px 0 20px}
+.note p:last-child{margin-bottom:0}
+.mode-links{font-size:.9rem;color:#455e6d}
+#pane .lesson{border:1px solid #cbd6db;border-radius:10px;padding:0;margin:10px 0;overflow:clip;background:white}
+#pane .chapter details.lesson>summary{display:flex;align-items:center;gap:14px;padding:14px 18px;list-style:none}
+.lesson summary::-webkit-details-marker{display:none}
+.lesson .index{font-size:.8rem;color:#4c6575;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.lesson .label{flex:1}
+.lesson .label>span{display:block;font-size:.9rem;color:#425b6c;font-weight:400;margin:2px 0 0}
+.lesson .badge{display:inline-block;font-size:.77rem;font-weight:500;line-height:1.4;padding:.18em .55em;border-radius:6px;border:1px solid #acbac0;vertical-align:1px;margin-left:6px}
+.lesson summary::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 4px 4px 9px}
+.lesson[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+#pane .lesson[open] summary{box-shadow:inset 4px 0 var(--accent);background:#eff3f5}
+.lesson .inside{padding:17px 19px 18px}
+.lesson .inside>p:first-child,.inside .demo,.inside .capture:first-child{margin-top:0}
+.lesson .inside>:last-child,.inside .demo{margin-bottom:0}
+.lesson .button-map{padding-top:.75rem;border-top:1px solid #d5dee3}
+.inside .phone{width:min(100%,210px)}
+#pane .inside .mode-shot{margin-block:14px 4px}
+#pane .inside .mode-shot img{max-width:100%;max-height:450px;width:auto;border-radius:7px}
+#pane .inside .mode-shot:has(img){width:fit-content}
+#pane .chapter .subtitle{font-size:.92em;color:#435967}
+#pane .chapter .small-link{display:inline-block;font-weight:600;margin:0 0 12px}
+.chapter .compact-options h3{margin-top:4px}
+.guide-tools .capture{margin-bottom:15px}
+.visual{box-sizing:border-box;color:white;background:#101b22;border:0;border-radius:14px;width:min(1240px,96vw);max-width:96vw;max-height:95vh;max-height:95dvh;padding:14px}
+.visual::backdrop{background:#05121cda}
+.visual .barrier{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:0 0 10px 2px}
+.visual button,.visual a{font:inherit;font-size:.9rem;border:1px solid #718590;color:white;background:transparent;border-radius:8px;padding:8px 13px;cursor:pointer;line-height:1.4;white-space:nowrap;min-height:42px}
+.visual a{display:inline-flex;align-items:center;text-decoration:none}
+.visual .title{flex:1;line-height:1.32;font-size:.94rem}
+.visual img{max-width:100%;max-height:calc(93vh - 106px);max-height:calc(93dvh - 106px);object-fit:contain;display:block;margin:auto;border-radius:6px}
+@media(min-width:751px) and (max-width:990px){
+  .guide-chooser button{padding:8px 10px;font-size:14px;gap:5px}
+  .guide-chooser button svg{width:16px;height:16px}
+  #pane{padding-inline:20px 10px}
+  .contents{flex-basis:186px;padding-right:10px}
+  .demo:not(.phone){display:block}
+  .demo.desk .capture,.demo.tablet .capture{margin-inline:0}
+}
+@media(max-width:630px){
+  #chapter{min-height:42px}
+  #pane .chapter h2:not(#downloads){font-size:29px;letter-spacing:-.8px}
+  .demo,.demo.tablet,.demo.desk{display:block}
+  .demo .capture,.inside .capture{margin-top:14px}
+  .capture.phone,.inside .phone{width:min(72%,218px)}
+  .image-pair{grid-template-columns:1fr;gap:9px}
+  .guide-chooser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;gap:3px}
+  .guide-chooser button{padding:7px 2px;font-size:14px;gap:4px}
+  .guide-chooser button svg{width:15px;height:15px}
+  #pane .chapter details.lesson>summary{gap:9px;padding:13px 11px}
+  #pane .lesson .inside{padding:14px}
+  .lesson .badge{display:block;width:fit-content;margin:4px 0}
+  .lesson .label>span{font-size:.86rem}
+  .visual{padding:10px}
+  .visual .barrier{flex-wrap:wrap;gap:8px}
+  .visual .title{width:100%;flex:auto;font-size:.88rem}
+  .visual button{margin-left:auto}
+  .visual img{max-height:calc(90dvh - 134px)}
+  .action-row{gap:10px}
+}
+@media(max-width:405px){
+  .guide-chooser button{font-size:13px}
+  .guide-chooser button svg{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.lesson summary::after{transition:transform .15s ease}}

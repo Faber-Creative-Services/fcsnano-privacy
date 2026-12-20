@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../assets/statistics.css">
 <script defer src="../assets/site.js?v=guides2"></script>
 <script src="../assets/statistics.js?v=nav1"></script>
-<link rel="stylesheet" href="../assets/walkthrough.css?v=1">
-<script defer src="../assets/walkthrough.js?v=1"></script>
+<link rel="stylesheet" href="../assets/walkthrough.css?v=2">
+<script defer src="../assets/walkthrough.js?v=2"></script>
 </head><body data-site-page="guide" data-brand="fcs">
 <noscript><a href="../fcs/">Guide</a> · <a href="../fcs/simulator/">Simulator</a> · <a href="../fcs/#downloads">Downloads</a> · <a href="../?brand=fcs#website">Privacy</a> · <a href="../impressum/?brand=fcs">Impressum</a></noscript>
 <main class="layout">
@@ -168,34 +168,58 @@
 </div><p>Still stuck? <a href="mailto:hello@faber-cs.com">Contact support</a> with your controller, firmware version and what happened. Please leave out passwords and pairing codes.</p><nav class="action-row" aria-label="Other chapters"><a href="#tools">← Firmware &amp; add-ons</a><a href="#downloads">Downloads →</a></nav></section>
 <section class="chapter downloads" aria-labelledby="downloads">
 <h2 id="downloads" tabindex="-1">Downloads</h2>
-<div class="store-download">
-<h3>FCSnano for iPhone, iPad and Mac</h3>
-<p>One link opens the right version for your device. Save it to find this unlisted app again.</p>
-<a data-download="iphone" class="cta" href="https://apps.apple.com/de/app/fcsnano/id6842505962" aria-label="Open FCSnano in the App Store">Open in the App Store <span aria-hidden="true">↗</span></a>
-<p class="mode-note">Free · iOS 26, iPadOS 26 or macOS 26 or later. Mac requires an M1 chip or newer.</p>
-<p>Control playback, pictures and timelines over Bluetooth. Mac also supports USB. <a href="#connect" data-choose-apple>Connection guide</a></p>
+<p class="intro-line">Choose an app to control playback, manage pictures and edit timelines.</p>
+<div class="platforms">
+<div class="platform store-download">
+<div class="platform-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="9" width="7.5" height="13" rx="1.6"/><path d="M5 19.3h1.5M6 6.2V4.5a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 22 4.5v10a1.5 1.5 0 0 1-1.5 1.5H12m4 0v4m-3 0h6"/></svg><h3>iPhone, iPad &amp; Mac</h3></div>
+<p class="app-name">FCSnano · 1.0.1</p>
+<p>Use Bluetooth on all three devices or USB on Mac. Save this link to find this unlisted app again.</p>
+<div class="platform-links"><a data-download="iphone" class="cta" href="https://apps.apple.com/de/app/fcsnano/id6842505962" aria-label="Open FCSnano in the App Store">Open in App Store<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a data-setup="apple" data-choose-apple href="#connect" aria-label="Set up the Apple app">Set up <span aria-hidden="true">→</span></a></div>
+<p class="requirements">Free · iOS, iPadOS or macOS 26+ · Mac M1+</p>
 </div>
-<h3>FCSnano Control Lite 0.2.0 for Mac</h3>
-<p>Download Lite only for <strong>firmware updates</strong>, <strong>Bitfocus Companion</strong> or <strong>AI Usage</strong> over USB.</p>
-<a data-download="control-lite-mac" class="download-card" href="https://github.com/Faber-Creative-Services/fcsnano-privacy/releases/download/control-lite-v0.2.0/FCSnano_Control_Lite_v0.2.0_osx-arm64.zip"><svg width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 3l-2 10h3l-1 8M7 8v2m10-2v2M6.5 15c2.5 3 8.5 3 11 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg><span><strong>Mac · Lite</strong><small>Apple silicon · ZIP</small></span></a>
-<p class="mode-note">This download is ad-hoc signed and has no Apple notarization. macOS may ask you to verify its source.</p>
-<details><summary>How to use Control Lite</summary>
-<p>Connect your Nano with a USB data cable. Close other apps using its USB port and select your Nano in Lite.</p>
-<ul>
-<li><strong>Firmware</strong> — Choose the unopened .rsvfw file below. Select <b>Review update</b>, check the device and version, then choose <b>Install firmware</b>. Keep USB connected until Lite verifies the restart. Your profile, pictures and settings stay on the Nano.</li>
-<li><strong>Companion</strong> — Select <b>Enable on Nano</b> if needed, then <b>Use with Companion</b>. Lite releases the USB port. Use <b>Save module…</b> to get the FCSnano Display module, import it in Bitfocus Companion and connect to that port.</li>
-<li><strong>AI Usage</strong> — Sign in to Codex on this Mac, enable AI Usage on the Nano and choose <b>Start sharing</b>. Lite sends percentages, reset times and the time of each reading once a minute. Choose <b>Stop sharing</b> before switching tools.</li>
-</ul></details>
-<h3>FCSnano Control 0.15.0 for Windows</h3>
-<p>Use this USB app for playback, pictures, timelines, firmware updates, Bitfocus Companion and AI Usage.</p>
-<div class="download-grid"><a data-download="control-windows" class="download-card" href="https://github.com/Faber-Creative-Services/fcsnano-privacy/releases/download/control-v0.15.0/FCSnano_Control_v0.15.0_win-x64.zip"><svg width="16" height="16" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg><span><strong>Windows</strong><small>x64 · ZIP</small></span></a></div>
-<h3>Board firmware</h3><a data-download="firmware" class="download-card" href="../downloads/FCSnano-2026.12.11-deploy.73.rsvfw" download><span><strong>Firmware deploy.73</strong><small>RSVFW · CT and FCS</small></span></a>
-<h3>Bitfocus Companion</h3><a data-download="companion" class="download-card" href="../downloads/fcs-fcsnano-0.2.6.tgz" download><span><strong>FCSnano Display 0.2.6</strong><small>TGZ</small></span></a>
-<h3>Documentation</h3>
-<a data-download="guide-pdf" href="FCSnano-quick-guide.pdf">One-page quick guide (PDF)</a> &nbsp; · &nbsp; <a data-download="firmware-notices" href="../downloads/FCSnano-firmware-notices.txt">Firmware component and license notices</a>
-<hr>
-<details><summary>How to install firmware on Windows</summary><ol><li>Download the firmware package and leave it unopened.</li><li>Connect your Nano by USB and select it in FCSnano Control on your Windows PC.</li><li>Open <strong>Settings → Advanced → Firmware update…</strong> and select the downloaded .rsvfw file.</li><li>Check the target version and choose <strong>Install firmware</strong>. Keep USB connected until Control confirms the restart and version. Your profile, images and settings are preserved.</li></ol></details>
-<details><summary>How to install Companion</summary><p>Import the TGZ file in Companion under <b>Modules</b>. Connect the board by USB and select <b>Companion</b> in its device menu.</p></details>
+<div class="platform">
+<div class="platform-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" fill="currentColor" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></svg><h3>Windows</h3></div>
+<p class="app-name">FCSnano Control · 0.15.0</p>
+<p>Connect by USB. Includes firmware updates, Companion and AI Usage.</p>
+<div class="platform-links"><a data-download="control-windows" class="cta" href="https://github.com/Faber-Creative-Services/fcsnano-privacy/releases/download/control-v0.15.0/FCSnano_Control_v0.15.0_win-x64.zip" aria-label="Download FCSnano Control for Windows x64, ZIP, 60.5 MB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download ZIP</a><a data-setup="usb" href="#connect" aria-label="Set up Control for Windows">Set up <span aria-hidden="true">→</span></a></div>
+<p class="requirements">Windows x64 · ZIP · 60.5 MB</p>
+</div>
+</div>
+<div class="tool-group">
+<h3>Tools &amp; firmware</h3>
+<div class="utility">
+<div class="utility-heading"><span class="utility-symbol"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.5 7V2h9v5M6 7h12v5a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3zM10 15v3h4v-3m-2 3v4M10 10h4"/></svg></span>
+<div><h4>Control Lite for Mac <span class="release">0.2.0</span></h4>
+<p>Firmware updates, Bitfocus Companion and AI Usage over USB.</p><p class="file-note">Apple silicon only. The app is ad-hoc signed and has no Apple notarization.</p></div></div>
+<div class="file-action"><a data-download="control-lite-mac" class="file-link" href="https://github.com/Faber-Creative-Services/fcsnano-privacy/releases/download/control-lite-v0.2.0/FCSnano_Control_Lite_v0.2.0_osx-arm64.zip" aria-label="Download Control Lite for Mac 0.2.0, Mac ZIP, 54.8 MB"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Mac ZIP</span></a><span class="file-size">54.8 MB</span></div>
+<details class="instructions"><summary>Setup<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg><span class="visually-hidden"> for Control Lite for Mac</span></summary>
+<div class="directions"><p>Unzip the file and move <b>FCSnano Control Lite</b> to Applications. Disconnect the App Store app from USB first. Open Lite, connect your Nano with a USB data cable and select its name and device ID.</p>
+<ul><li><b>Firmware</b> — Choose the .rsvfw file below and review the update before installing.</li>
+<li><b>Companion</b> — Select <b>Enable on Nano</b> if needed, then <b>Use with Companion</b> to release the port.</li>
+<li><b>AI Usage</b> — Sign in to Codex on this Mac, enable AI Usage and choose <b>Start sharing</b>. Lite sends usage percentages and reset times once a minute. Choose <b>Stop sharing</b> before switching tools.</li></ul></div></details>
+</div>
+<div class="utility">
+<div class="utility-heading"><span class="utility-symbol"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".7"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></span>
+<div><h4>Nano firmware <span class="release">deploy.73</span></h4>
+<p>Update your Nano with Control Lite on Mac or Control on Windows.</p></div></div>
+<div class="file-action"><a data-download="firmware" class="file-link" href="../downloads/FCSnano-2026.12.11-deploy.73.rsvfw" aria-label="Download Nano firmware deploy.73, RSVFW, 2.3 MB" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>RSVFW</span></a><span class="file-size">2.3 MB</span></div>
+<details class="instructions"><summary>Setup<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg><span class="visually-hidden"> for Nano firmware</span></summary>
+<div class="directions"><ol><li>Download the <b>.rsvfw</b> file and leave it unopened. Connect your Nano by USB. Only one app can use the port at a time.</li>
+<li>Choose the file in the app for your computer.<ul><li><b>Mac</b> — In Control Lite, choose <b>Firmware → Choose file…</b>, then <b>Review update</b>.</li><li><b>Windows</b> — In Control, choose <b>Settings → Advanced → Firmware update…</b>.</li></ul></li>
+<li>Check the device ID and version, then choose <b>Install firmware</b>. Keep USB connected until the app confirms the restart. Your profile, pictures and settings stay on the Nano.</li></ol></div></details>
+</div>
+<div class="utility">
+<div class="utility-heading"><span class="utility-symbol"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><path d="M18 14v8m-4-4h8"/></svg></span>
+<div><h4>Bitfocus Companion <span class="release">0.2.6</span></h4>
+<p>Send messages, cues and timecode with the FCSnano Display module.</p></div></div>
+<div class="file-action"><a data-download="companion" class="file-link" href="../downloads/fcs-fcsnano-0.2.6.tgz" aria-label="Download Bitfocus Companion 0.2.6, TGZ, 998 KB" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>TGZ</span></a><span class="file-size">998 KB</span></div>
+<details class="instructions"><summary>Setup<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg><span class="visually-hidden"> for Bitfocus Companion</span></summary>
+<div class="directions"><ol><li>In Bitfocus Companion, open <b>Modules</b> and import the downloaded <b>.tgz</b> file without extracting it.</li>
+<li>On Mac, choose <b>Use with Companion</b> in Control Lite. On Windows, enable Companion in <b>Settings → Advanced</b>, select Companion mode and close Control to release the USB port.</li>
+<li>Add a <b>FCSnano Display</b> connection in Companion. Choose the Nano’s USB port and trigger a display action.</li></ol></div></details>
+</div>
+</div>
+<div class="manuals"><h3>Documentation</h3><a data-download="guide-pdf" class="manual" href="FCSnano-quick-guide.pdf" aria-label="Open the one-page FCS quick guide, PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4Q16 3 12 6v15"/></svg>FCS quick guide <span>PDF</span></a><a data-download="firmware-notices" class="manual" href="../downloads/FCSnano-firmware-notices.txt" aria-label="Open firmware component and license notices, text file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2h8l5 5v15H5V2zm8 0v6h5M9 12h6m-6 4h6"/></svg>Firmware licenses <span>TXT</span></a></div>
 </section>
 </article></main><dialog id="visual" class="visual" aria-labelledby="visual-description">
 <div class="barrier"><span class="title" id="visual-description"></span><a target="_blank" rel="noopener">Full size ↗</a><button type="button" autofocus>Close</button></div><img alt=""></dialog></body></html>

@@ -3,13 +3,100 @@
 #pane .chapter h2:not(#downloads){margin-bottom:16px}
 #pane .chapter p{max-width:70ch}
 #pane .hero p{max-width:39ch}
-.store-download{border-left:4px solid var(--accent);border-radius:0 10px 10px 0;background:#f1f5f6;padding:clamp(14px,3vw,24px);margin-bottom:26px}
-.store-download h3{margin:0 0 .45rem;font-size:1.28rem;line-height:1.25;text-wrap:balance}
-.store-download [data-choose-apple]{display:inline-block}
-.store-download .cta{margin:0;gap:12px;padding:11px 15px;line-height:1.4}
-.store-download .cta:hover{text-decoration:underline;text-underline-offset:3px}
-.store-download .mode-note{margin-top:10px}
-.store-download p:last-child{margin-bottom:0}
+/* The download catalogue shares the same pane, brand colours and focus behaviour. */
+#pane.solo:has(.downloads:not([hidden])){max-width:1020px;padding-block:clamp(18px,3vh,30px) 16px}
+#pane .downloads #downloads{margin-bottom:6px;scroll-margin-top:32px}
+.downloads{--rule:#d8e0e5;--caption:#465c69;--surface:#f2f5f7;line-height:1.45}
+.downloads h3,.downloads h4,.downloads p{margin:0}
+.downloads h3{line-height:1.2;font-size:1.32rem;letter-spacing:-.03em}
+.downloads .intro-line{color:var(--caption);margin-bottom:22px}
+.downloads svg{flex:none;display:block;width:18px;height:18px}
+.downloads .platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.downloads .platform{display:flex;flex-direction:column;background:var(--surface);padding:18px 22px;border-radius:12px}
+.downloads .platform-title{display:flex;gap:12px;align-items:center}
+.downloads .platform-title svg{width:26px;height:26px}
+.platform .app-name{font-weight:600;letter-spacing:.015em;font-size:.89rem;margin:6px 0 10px}
+.platform p:not(.app-name){font-size:.96rem;color:var(--caption)}
+.platform .platform-links{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:auto;padding-top:17px}
+.platform .cta,.downloads .file-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:10px;font-weight:bold;font-size:.94rem;min-height:44px;line-height:1.3;border-radius:7px;padding:10px 16px;margin:0}
+.platform .cta:hover{filter:brightness(.92)}
+.platform .cta svg{width:17px;height:17px;stroke-width:2}
+.platform a[data-setup]{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.92rem;font-weight:600;text-decoration:none}
+.platform a[data-setup] span{font-size:1.08rem}
+.platform a[data-setup]:hover,.downloads .manual:hover{text-decoration:underline}
+.platform p.requirements{margin-top:10px;font-size:.82rem;line-height:1.42}
+.downloads .tool-group{margin-top:27px}
+.downloads .tool-group>h3{margin-bottom:12px}
+.downloads .utility{border-top:1px solid var(--rule);padding:11px 0;display:grid;grid-template-columns:minmax(0,1fr) 92px 126px;align-items:center;gap:0 12px}
+.utility-heading{display:flex;gap:16px;align-items:center}
+.utility-symbol{display:flex;align-items:center;justify-content:center;background:var(--surface);width:42px;height:42px;flex:none;border-radius:11px}
+.utility-symbol svg{width:22px;height:22px}
+.utility-heading h4{font-size:1.03rem;line-height:1.35}
+.utility-heading .release{font-weight:400;display:inline-block;font-size:.83rem;color:var(--caption);margin-left:.35em}
+.utility-heading p{font-size:.915rem;margin-top:3px;color:var(--caption)}
+.utility-heading .file-note{font-size:.81rem}
+.file-action{grid-area:1/3;display:flex;flex-direction:column;align-items:center;gap:4px}
+.downloads .file-link{width:100%;border:1px solid #9cadb6;background:white;padding-inline:12px;font-size:.9rem;gap:8px}
+.downloads .file-link:hover{border-color:var(--ink);background:var(--surface)}
+.file-size{font-size:.78rem;color:var(--caption);line-height:1.15}
+#pane .utility .instructions{display:contents;border:0;padding:0}
+#pane .downloads details.instructions>summary{position:relative;grid-area:1/2;font-size:.9rem;list-style:none;padding:0 6px;display:inline-flex;gap:5px;align-items:center;justify-content:center;min-height:44px}
+.instructions::details-content{grid-column:1/-1}
+.instructions summary::-webkit-details-marker{display:none}
+.instructions summary svg{width:16px;height:16px;stroke-width:2}
+.instructions[open] summary svg{transform:rotate(180deg)}
+.instructions .directions{grid-column:1/-1;background:var(--surface);padding:17px 22px;margin-top:12px;font-size:.95rem;line-height:1.55;border-left:3px solid var(--accent)}
+.directions ol,.directions ul{margin:.5em 0 0;padding-left:1.4em}
+.directions ol,.directions li:first-child{margin-top:0}
+.directions li ul{list-style:disc}
+.directions li:last-child{margin-bottom:0}
+.downloads .manuals{border-top:1px solid var(--rule);display:flex;align-items:center;gap:4px 26px;flex-wrap:wrap;padding-top:16px}
+.downloads .manuals h3{margin-right:auto}
+.downloads .manual{font-size:.92rem;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600}
+.manual span{font-size:.77rem;font-weight:400;color:var(--caption)}
+.downloads .visually-hidden{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:751px) and (max-width:900px){
+  .downloads .platform{padding:18px}
+  .downloads .utility{grid-template-columns:minmax(0,1fr) 84px 118px;column-gap:4px}
+}
+@media(max-width:750px){
+  #pane.solo:has(.downloads:not([hidden])){padding-block:18px 24px}
+  .downloads .platforms{gap:12px}
+  .downloads .platform{padding:17px}
+  .downloads .intro-line{font-size:.95rem;margin-bottom:16px}
+  .downloads h3{font-size:1.18rem}
+  .downloads .platform-title{gap:9px}
+  .downloads .platform-title svg{width:23px;height:23px}
+  .platform .app-name{margin:4px 0 7px}
+  .platform .platform-links{padding-top:12px;gap:6px 15px}
+  .platform .cta{font-size:.9rem;padding-inline:12px;gap:7px}
+  .platform p:not(.app-name){font-size:.925rem}
+  .platform p.requirements{font-size:.805rem;margin-top:7px}
+  .downloads .utility{grid-template-columns:minmax(0,1fr) 75px 112px;gap:0 6px}
+  .utility-heading{gap:10px}
+  .utility-symbol{height:34px;width:34px}
+  .utility-symbol svg{width:20px;height:20px}
+  .downloads .manuals h3{width:100%;margin-bottom:4px}
+}
+@media(max-width:675px){
+  .downloads .platforms{grid-template-columns:1fr}
+  .downloads .utility{grid-template-columns:minmax(0,1fr) auto;gap:0 8px;padding:15px 0}
+  .utility-heading{grid-column:1/-1;align-items:flex-start}
+  .file-action{grid-area:2/1;flex-direction:row;gap:9px;margin-top:12px}
+  .downloads .file-link{width:auto;min-width:110px}
+  .file-size{white-space:nowrap}
+  #pane .downloads details.instructions>summary{grid-area:2/2;justify-self:end;margin-top:12px}
+  .instructions .directions{margin-top:12px;padding:12px}
+  .downloads .manuals{display:grid;gap:0;justify-items:start}
+}
+@media(max-width:365px){
+  .downloads .platform{padding:14px}
+  .platform .platform-links{justify-content:space-between;column-gap:5px}
+  .platform .cta{padding-inline:10px}
+  .platform a[data-setup]{font-size:.88rem;gap:3px}
+  .utility-symbol{display:none}
+}
+
 .layout .chapter li+li{margin-top:.64em}
 #pane .chapter summary{cursor:pointer}
 #pane a:focus-visible,#pane button:focus-visible,#pane summary:focus-visible,.visual button:focus-visible{outline:3px solid #2478bd;outline-offset:3px}
@@ -113,3 +200,21 @@ figcaption{font-size:.875rem;line-height:1.45;color:#455e6d;margin:9px 0 0}
   .guide-chooser button svg{display:none}
 }
 @media(prefers-reduced-motion:no-preference){.lesson summary::after{transition:transform .15s ease}}
+@supports (grid-template-rows:subgrid){
+  @media(min-width:676px){
+    .downloads .platform{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
+    .platform .platform-links{align-self:end}
+  }
+}
+@media(min-width:940px) and (max-height:850px){
+  #pane.solo:has(.downloads:not([hidden])){padding-block:15px 7px}
+  .downloads .intro-line{margin-bottom:14px}
+  .downloads .platform{padding:14px 20px}
+  .platform .app-name{margin:4px 0}
+  .platform .platform-links{padding-top:10px}
+  .platform p.requirements{margin-top:6px}
+  .downloads .tool-group{margin-top:16px}
+  .downloads .tool-group>h3{margin-bottom:8px}
+  .downloads .utility{padding-block:7px}
+  .downloads .manuals{padding-top:5px}
+}

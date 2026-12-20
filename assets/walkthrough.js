@@ -11,15 +11,25 @@
     }
   }
   for (const button of switches) button.addEventListener('click', () => choose(button.dataset.controller))
-  pane.querySelector('[data-choose-apple]')?.addEventListener('click', event => {
+  for (const link of pane.querySelectorAll('a[data-setup]')) link.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return
     window.addEventListener('hashchange', () => {
       if (location.hash !== '#connect') return
-      choose('apple')
+      choose(link.dataset.setup)
       pane.scrollTop = 0
     }, {once:true})
   })
   choose('apple')
+
+  // Keep the selected tool and the beginning of its instructions in view.
+  for (const info of pane.querySelectorAll('.instructions')) {
+    info.addEventListener('toggle', () => {
+      if (!info.open || location.hash !== '#downloads') return
+      const box = info.closest('.utility').getBoundingClientRect()
+      const frame = pane.getBoundingClientRect()
+      if (box.bottom > frame.bottom || box.top < frame.top) pane.scrollTop += box.top - frame.top - 8
+    })
+  }
 
   const viewer = document.getElementById('visual')
   const title = viewer.querySelector('.title')

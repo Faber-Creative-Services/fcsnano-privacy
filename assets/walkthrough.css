@@ -11,7 +11,7 @@
 .downloads h3{line-height:1.2;font-size:1.32rem;letter-spacing:-.03em}
 .downloads .intro-line{color:var(--caption);margin-bottom:22px}
 .downloads svg{flex:none;display:block;width:18px;height:18px}
-.downloads .platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.downloads .platforms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
 .downloads .platform{display:flex;flex-direction:column;background:var(--surface);padding:18px 22px;border-radius:12px}
 .downloads .platform-title{display:flex;gap:12px;align-items:center}
 .downloads .platform-title svg{width:26px;height:26px}
@@ -21,9 +21,10 @@
 .platform .cta,.downloads .file-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:10px;font-weight:bold;font-size:.94rem;min-height:44px;line-height:1.3;border-radius:7px;padding:10px 16px;margin:0}
 .platform .cta:hover{filter:brightness(.92)}
 .platform .cta svg{width:17px;height:17px;stroke-width:2}
-.platform a[data-setup]{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.92rem;font-weight:600;text-decoration:none}
-.platform a[data-setup] span{font-size:1.08rem}
-.platform a[data-setup]:hover,.downloads .manual:hover{text-decoration:underline}
+.platform .platform-help{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:.92rem;font-weight:600;text-decoration:none}
+.platform .platform-help span{font-size:1.08rem}
+.platform .platform-help:hover,.downloads .manual:hover{text-decoration:underline}
+.downloads .store-note{color:var(--caption);font-size:.875rem;margin:10px 0 0}
 .platform p.requirements{margin-top:10px;font-size:.82rem;line-height:1.42}
 .downloads .tool-group{margin-top:27px}
 .downloads .tool-group>h3{margin-bottom:12px}
@@ -49,6 +50,8 @@
 .directions ol,.directions ul{margin:.5em 0 0;padding-left:1.4em}
 .directions ol,.directions li:first-child{margin-top:0}
 .directions li ul{list-style:disc}
+.directions li p{margin:.45em 0}
+.directions li a{display:inline-block}
 .directions li:last-child{margin-bottom:0}
 .downloads .manuals{border-top:1px solid var(--rule);display:flex;align-items:center;gap:4px 26px;flex-wrap:wrap;padding-top:16px}
 .downloads .manuals h3{margin-right:auto}
@@ -93,7 +96,7 @@
   .downloads .platform{padding:14px}
   .platform .platform-links{justify-content:space-between;column-gap:5px}
   .platform .cta{padding-inline:10px}
-  .platform a[data-setup]{font-size:.88rem;gap:3px}
+  .platform .platform-help{font-size:.88rem;gap:3px}
   .utility-symbol{display:none}
 }
 
@@ -151,7 +154,8 @@ figcaption{font-size:.875rem;line-height:1.45;color:#455e6d;margin:9px 0 0}
 .lesson .inside>p:first-child,.inside .demo,.inside .capture:first-child{margin-top:0}
 .lesson .inside>:last-child,.inside .demo{margin-bottom:0}
 .lesson .button-map{padding-top:.75rem;border-top:1px solid #d5dee3}
-.inside .phone{width:min(100%,210px)}
+.inside .capture.phone{width:min(100%,210px)}
+.inside .subtitle a{display:block;width:fit-content;margin-top:5px}
 #pane .inside .mode-shot{margin-block:14px 4px}
 #pane .inside .mode-shot img{max-width:100%;max-height:450px;width:auto;border-radius:7px}
 #pane .inside .mode-shot:has(img){width:fit-content}
@@ -179,7 +183,7 @@ figcaption{font-size:.875rem;line-height:1.45;color:#455e6d;margin:9px 0 0}
   #pane .chapter h2:not(#downloads){font-size:29px;letter-spacing:-.8px}
   .demo,.demo.tablet,.demo.desk{display:block}
   .demo .capture,.inside .capture{margin-top:14px}
-  .capture.phone,.inside .phone{width:min(72%,218px)}
+  .capture.phone,.inside .capture.phone{width:min(72%,218px)}
   .image-pair{grid-template-columns:1fr;gap:9px}
   .guide-chooser{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;gap:3px}
   .guide-chooser button{padding:7px 2px;font-size:14px;gap:4px}
@@ -201,7 +205,7 @@ figcaption{font-size:.875rem;line-height:1.45;color:#455e6d;margin:9px 0 0}
 }
 @media(prefers-reduced-motion:no-preference){.lesson summary::after{transition:transform .15s ease}}
 @supports (grid-template-rows:subgrid){
-  @media(min-width:676px){
+  @media(min-width:801px){
     .downloads .platform{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}
     .platform .platform-links{align-self:end}
   }
@@ -219,7 +223,35 @@ figcaption{font-size:.875rem;line-height:1.45;color:#455e6d;margin:9px 0 0}
   .downloads .manuals{padding-top:5px}
 }
 
-/* FCSnano for Mac · Usage guide */
+@media(min-width:801px) and (max-width:1020px) {
+  .downloads .platform{padding:15px}
+  .platform .platform-links{gap:4px 10px}
+  .platform .cta{font-size:.87rem;gap:6px;padding-inline:11px}
+  .platform .platform-help{font-size:.875rem;gap:3px}
+  .downloads .platforms{gap:12px}
+}
+@media(max-width:800px){
+  .downloads .platforms{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:590px) and (max-width:800px){
+  .downloads .platform{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px}
+  .platform .platform-links{grid-area:1/2/5/3;margin:auto;flex-direction:column;gap:0}
+  .platform .platform-links .cta{min-width:145px}
+}
+/* Keep the USB sheet legible at phone width. The link opens the original full window. */
+.capture.sheet{max-width:560px}
+.capture.sheet a{overflow:hidden;position:relative;aspect-ratio:1.35}
+.capture.sheet img{position:absolute;left:50%;top:50%;width:178%;max-width:none;transform:translate(-50%,-50%)}
+.system-choice,.usage-links{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 15px}
+.system-choice a,.usage-links a{min-height:44px;display:inline-flex;justify-content:center;align-items:center;font-size:.94rem;border-radius:8px;font-weight:600;text-decoration:none;padding:8px 18px;background:#eff3f5}
+#pane .system-choice a[aria-current]{background:var(--ink);color:white;box-shadow:inset 0 -4px 0 var(--accent)}
+.usage-links a{background:white;border:1px solid #acbac0}
+.store-options a{white-space:nowrap}
+.usage-links a:hover,.system-choice a:hover{background:#dce4e8}
+@media(max-width:540px){
+  .system-choice a,.usage-links a{flex:auto;font-size:.88rem;padding:8px 9px}
+}
+/* Usage guide */
 .usage-guide{max-width:760px}
 .usage-version,.usage-fallback{color:#455c69;font-size:.92rem}
 .usage-guide .providers{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 25px}

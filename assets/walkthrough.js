@@ -2,7 +2,10 @@
 (() => {
   const pane = document.getElementById('pane')
   const switches = [...pane.querySelectorAll('button[data-controller]')]
+  let desktop = 'mac'
   function choose(kind) {
+    if (kind === 'usb') desktop = 'windows'
+    if (kind === 'apple') desktop = 'mac'
     for (const button of switches) {
       button.setAttribute('aria-pressed', String(kind === button.dataset.controller))
     }
@@ -20,6 +23,34 @@
     }, {once:true})
   })
   choose('apple')
+
+  // Preserve the computer choice across chapters. Explicit links from the Mac app
+  // always open the intended provider, even after reading the Windows guide.
+  function showDesktop() {
+    const [page, variant, detail] = location.hash.slice(1).split('/')
+    if (page !== 'tools' && page !== 'ai-usage') return
+    const section = pane.querySelector('.chapter[aria-labelledby="' + page + '"]')
+    if (variant === 'windows') choose('usb')
+    if (['mac','codex','claude','lite'].includes(variant)) choose('apple')
+    const active = page === 'tools' && variant === 'lite' ? 'lite' : desktop
+    for (const link of section.querySelectorAll('[data-system]')) {
+      if (link.dataset.system === active) link.setAttribute('aria-current','true')
+      else link.removeAttribute('aria-current')
+    }
+    for (const view of section.querySelectorAll('[data-desktop]')) {
+      view.hidden = view.dataset.desktop !== active
+    }
+    const topic = variant === 'companion' ? variant : detail
+    if (page === 'tools' && (topic === 'firmware' || topic === 'companion')) {
+      const target = section.querySelector('[data-desktop]:not([hidden]) [data-topic="' + topic + '"]')
+      if (target) {
+        for (const lesson of target.parentElement.querySelectorAll('details.lesson')) lesson.open = lesson === target
+      }
+    }
+    if (variant || page === 'ai-usage') pane.scrollTop = 0
+  }
+  showDesktop()
+  window.addEventListener('hashchange', showDesktop)
 
   // Keep the selected tool and the beginning of its instructions in view.
   for (const info of pane.querySelectorAll('.instructions')) {
@@ -78,7 +109,7 @@
 
 // Both editions share the same instructions. The provider is a local fragment.
 ;(() => {
-  const guide = document.querySelector('.usage-guide')
+  const guide = document.querySelector('.usage-guide[data-desktop="mac"]')
   if (!guide) return
   const pick = () => {
     const source = location.hash === '#ai-usage/claude' ? 'claude' : 'codex'

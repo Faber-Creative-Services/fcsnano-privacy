@@ -12,7 +12,7 @@
   const labels = {
     start: 'Getting started', connect: 'Connect a controller', menu: 'Device menu',
     modes: 'Display modes', pictures: 'Pictures', 'timeline-editor': 'Timeline editor',
-    tools: 'Firmware & add-ons', 'ai-usage': 'AI Usage on Mac', more: 'Simulator & help'
+    tools: 'Firmware & add-ons', 'ai-usage': 'AI Usage', more: 'Simulator & help'
   }
   const valid = id => Object.hasOwn(labels, id)
   let chapter = valid(params.get('chapter')) ? params.get('chapter') : 'start'
@@ -54,7 +54,8 @@
 
   function render(event) {
     const fragment = location.hash.slice(1)
-    const hash = /^ai-usage\/(codex|claude)$/.test(fragment) ? 'ai-usage' : fragment
+    const subpage = /^(tools\/(lite|companion|(mac|windows)(\/(firmware|companion))?)|ai-usage\/(codex|claude|windows))$/.test(fragment)
+    const hash = subpage ? fragment.split('/')[0] : fragment
     let active = page
     if (page === 'guide') {
       if (current) positions.set(current, pane.scrollTop)

@@ -33,7 +33,7 @@
     if (variant === 'windows') choose('usb')
     // Both desktop platforms support Lite. Keep the last computer choice.
     if (['mac','codex','claude'].includes(variant)) choose('apple')
-    const active = page === 'tools' && variant === 'lite' ? 'lite' : desktop
+    const active = variant === 'lite' ? 'lite' : desktop
     for (const link of section.querySelectorAll('[data-system]')) {
       if (link.dataset.system === active) link.setAttribute('aria-current','true')
       else link.removeAttribute('aria-current')

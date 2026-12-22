@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="assets/guide.css?v=nav1">
 <link rel="stylesheet" href="assets/site.css?v=nav1">
 <link rel="stylesheet" href="assets/statistics.css">
-<script defer src="assets/site.js?v=nav1"></script>
+<script defer src="assets/site.js?v=guides5"></script>
 <script src="assets/statistics.js?v=nav1"></script>
 </head><body data-site-page="privacy" data-brand="">
 <noscript><a href="fcs/">Guide</a> · <a href="fcs/simulator/">Simulator</a> · <a href="fcs/#downloads">Downloads</a> · <a href="#website">Privacy</a> · <a href="impressum/">Impressum</a></noscript>
@@ -33,7 +33,7 @@
 <h2>USB tools on Mac from version 1.0.2</h2>
 <p>Only when you click <strong>Check for updates</strong> does the app request the public Nano firmware version from the quick guide on GitHub Pages. It compares versions on your computer. The app only downloads a package when you choose <strong>Download and review</strong>. Installing it on the Nano requires a separate confirmation. You can also choose a local firmware file without checking online.</p>
 <p>The app does not send the installed version, board identifier, your name or content with these requests. It uses no account, cookies, analytics or tracking for firmware checks. Like any web host, GitHub receives the connection’s IP address and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs it for security</a>. FCSnano does not receive or store those logs. Opening other links in your browser is separate and subject to the provider’s privacy policy.</p>
-<p>FCSnano Control 0.16.0 and Control Lite 0.3.0 use the same manual check on supported computers. The optional Dropbox download opens separately in your browser. See the <a href="https://www.dropbox.com/privacy">Dropbox privacy policy</a>.</p>
+<p>FCSnano Control 1.0.0 and Control Lite 1.0.0 use the same manual check on supported computers. The optional Dropbox download opens separately in your browser. See the <a href="https://www.dropbox.com/privacy">Dropbox privacy policy</a>.</p>
 <p>When you choose a firmware package, FCSnano checks the selected file on this Mac. After you confirm, it reads the connected board’s identity and storage layout, writes the program to that board and checks the result. The app does not upload the file or the board identifier. Companion and AI Usage settings are saved on the board. Bitfocus Companion is a separate application. Once you release the USB port, it can connect directly to your Nano.</p>
 <h2>Optional AI Usage on Mac from version 1.0.2</h2>
 <p>You can choose ChatGPT (Codex) or Claude Code. Enabling this mode and sharing readings are separate actions. The app never asks for passwords or API keys. Your installed provider tool handles sign-in and its own network requests. Your provider’s terms and privacy policy apply when you use that tool.</p>
@@ -41,6 +41,13 @@
 <p>During sharing, a temporary local record holds the selected source, a random session identifier, the latest reading or an error code, and timing information. The app sends only five-hour and weekly usage values and timing to the selected Nano over USB. Anyone who can see or access the board may see those values. Your choice of provider stays on the Mac. Stop sharing to end the connection and request that the Nano clear the values. Unplugging can leave the last reading on the board until replaced or restarted. After an interruption the local session expires and an old reading may remain in the cache until the next session.</p>
 <h2>Data sharing and support</h2>
 <p>The app has no accounts, analytics, advertising or tracking. It does not send board content or photos to Faber Creative Services GmbH or a cloud service. If you contact support, we receive the contact details and information you choose to send. We use them to respond to your request. External websites have their own privacy policies.</p>
+</div></details>
+<details id="lite"><summary>Control Lite for Windows and Mac</summary><div class="policy">
+<p>Updated 22 December 2026. Control Lite 1.0.0 connects to the selected Nano over USB. Firmware checks work as described above. Lite has no analytics or tracking. Enabling AI Usage on the board and sharing your limits are separate choices.</p>
+<h2>Optional AI Usage</h2>
+<p>Your installed Codex or Claude Code handles sign-in and its own network requests. Your provider’s terms apply. During Codex sharing, Lite asks the local Codex app server for subscription limits about once a minute and when you refresh. If you choose a Codex executable, Lite saves its location on this computer.</p>
+<p>With your permission, Lite adds its own status line to your Claude Code settings. Claude Code calls Lite locally when the status line updates, even when sharing is off. Its report can include session and workspace details. Lite discards those details and uses only the available usage figures and timing. It keeps no history. A custom status line stays untouched.</p>
+<p>While sharing, Lite sends only percentages, reset times and the time of the reading over USB. Anyone who can see or access the board may see those values. Choose <strong>Stop sharing</strong> before unplugging USB so Lite can clear the reading. To remove the Claude status line, select <strong>Disconnect Claude Code…</strong> or <strong>Restore App Store connection…</strong> in Lite and restart Claude Code.</p>
 </div></details>
 <details id="contact"><summary>Contact</summary><div class="policy">
 <p>Faber Creative Services GmbH<br>Marburger Str. 65<br>35043 Marburg, Germany<br>hello@faber-cs.com<br>+49 6421 931851</p>

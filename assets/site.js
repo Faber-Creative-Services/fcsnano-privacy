@@ -54,7 +54,7 @@
 
   function render(event) {
     const fragment = location.hash.slice(1)
-    const subpage = /^(tools\/(lite|companion|(mac|windows)(\/(firmware|companion))?)|ai-usage\/(codex|claude|windows))$/.test(fragment)
+    const subpage = /^(tools\/(lite|companion|(mac|windows)(\/(firmware|companion))?)|ai-usage\/(codex|claude|windows|lite))$/.test(fragment)
     const hash = subpage ? fragment.split('/')[0] : fragment
     let active = page
     if (page === 'guide') {
@@ -73,7 +73,7 @@
       pane.scrollTop = positions.get(current) || 0
       if (event) document.getElementById(current).focus({preventScroll: true})
     } else if (page === 'privacy') {
-      const section = document.getElementById(['website','contact'].includes(hash) ? hash : 'app')
+      const section = document.getElementById(['website','contact','lite'].includes(hash) ? hash : 'app')
       section.open = true
       if (event) section.scrollIntoView({block: 'start'})
     }

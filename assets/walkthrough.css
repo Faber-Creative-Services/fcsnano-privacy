@@ -267,11 +267,6 @@ figcaption{font-size:.875rem;line-height:1.45;color:#455e6d;margin:9px 0 0}
 #pane .usage-path summary{padding:11px 0;font-size:.98rem}
 .usage-path details[open]{padding-bottom:10px}
 .usage-path details p{font-size:.94rem;margin-bottom:12px}
-.usage-path code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;overflow-wrap:anywhere;word-break:normal}
-.usage-example pre{border:1px solid #d5dfe6;margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px;background:white;padding:11px;line-height:1.5}
-.usage-example{margin:12px 0 15px}
-.copy-example{display:inline-flex;align-items:center;font:inherit;font-weight:600;font-size:.93rem;min-height:42px;padding:8px 15px;color:white;background:var(--ink);border:0;border-radius:6px;cursor:pointer}
-.copy-result{margin-inline-start:10px;font-size:.87rem;font-weight:600}
 .usage-stop{border-left:4px solid var(--accent);background:#f1f5f7;padding:12px 16px;margin:18px 0 15px;font-size:.95rem}
 @media(max-width:540px){
   .usage-guide .providers a{flex:auto;font-size:.88rem;padding:8px 10px}

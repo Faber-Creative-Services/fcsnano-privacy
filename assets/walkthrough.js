@@ -121,29 +121,10 @@
     for (const item of guide.querySelectorAll('[data-instructions]')) {
       item.hidden = item.dataset.instructions !== source
       if (item.hidden) {
-        const panel = item.querySelector('details')
-        if (panel) panel.open = false
+        for (const panel of item.querySelectorAll('details')) panel.open = false
       }
     }
-    for (const result of guide.querySelectorAll('.copy-result')) result.textContent = ''
   }
   pick()
   window.addEventListener('hashchange', pick)
-  for (const button of guide.querySelectorAll('.copy-example')) {
-    button.addEventListener('click', async () => {
-      const code = button.parentElement.querySelector('pre code')
-      const result = button.parentElement.querySelector('.copy-result')
-      try {
-        await navigator.clipboard.writeText(code.textContent)
-        result.textContent = 'Copied'
-      } catch {
-        const range = document.createRange()
-        range.selectNodeContents(code)
-        const selection = window.getSelection()
-        selection.removeAllRanges()
-        selection.addRange(range)
-        result.textContent = 'Text selected. Use Copy on your device.'
-      }
-    })
-  }
 })()
